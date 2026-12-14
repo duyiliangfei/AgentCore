@@ -147,7 +147,10 @@ class ToolCallsBuilder(Builder):
 @dataclass
 class Model(EventEmitter):
     model_name: str = openai_settings.model
-    _client: OpenAI = OpenAI()
+    _client: OpenAI = OpenAI(
+        api_key=openai_settings.api_key,
+        base_url=openai_settings.base_url or None,
+    )
 
     def _invoke(self, session: Session, stream=False):
         "核心方法，调用模型得到结果"
