@@ -2,7 +2,7 @@ from agent.tool.core import Tool
 import json
 from agent.tool.read_file import read_file
 from agent.tool.write_file import write_file
-
+from agent.tool.bash_command import bash_command
 
 class _ToolRegistry:
     _tools: dict[str, Tool] = {}
@@ -45,3 +45,4 @@ class _ToolRegistry:
 registry = _ToolRegistry()
 registry.register(read_file)
 registry.register(write_file)
+registry.register(bash_command)

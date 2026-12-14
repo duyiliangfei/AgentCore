@@ -8,6 +8,8 @@ from jinja2 import Environment, FileSystemLoader
 def get_cwd() -> str:
     return os.getcwd()
 
+def get_os() -> str:
+    return platform.system()
 
 def get_is_git() -> bool:
     result = subprocess.run(
@@ -47,4 +49,5 @@ def render_prompt(prompt_name: str) -> str:
         language=get_language(),
         cwd=get_cwd(),
         is_git=get_is_git(),
+        os=get_os()
     )
