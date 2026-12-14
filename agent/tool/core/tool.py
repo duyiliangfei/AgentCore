@@ -2,7 +2,7 @@
 import inspect
 import traceback
 from typing import Any, Callable
-from tool.core.utils import create_params_model
+from agent.tool.core.utils import create_params_model
 
 
 class Tool:
