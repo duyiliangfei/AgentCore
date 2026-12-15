@@ -5,6 +5,7 @@ from agent.tool.write_file import write_file
 from agent.tool.bash_command import bash_command
 from agent.tool.web import web_search, fetch_url
 from agent.tool.use_skill import use_skill
+from agent.tool.use_mcp import use_mcp
 class _ToolRegistry:
     _tools: dict[str, Tool] = {}
 
@@ -50,3 +51,4 @@ registry.register(bash_command)
 registry.register(web_search)
 registry.register(fetch_url)
 registry.register(use_skill)
+registry.register(use_mcp)

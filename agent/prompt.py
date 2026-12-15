@@ -1,3 +1,4 @@
+import json
 import os
 import platform
 import subprocess
@@ -7,6 +8,29 @@ import yaml
 from jinja2 import Environment, FileSystemLoader
 
 SKILL_BASE_DIR = Path(__file__).parent / ".agents" / "skills"
+
+
+def list_mcp_info() -> str:
+    try:
+        from agent.tool.use_mcp import list_mcp_tools
+
+        raw = list_mcp_tools()
+        result = []
+        for item in raw:
+            server_name = item["server"]
+            tools = []
+            for t in item["tools"].tools:
+                tools.append(
+                    {
+                        "name": t.name,
+                        "description": t.description or "",
+                        "inputSchema": t.inputSchema,
+                    }
+                )
+            result.append({"server": server_name, "tools": tools})
+        return json.dumps(result, ensure_ascii=False, indent=2)
+    except Exception:
+        return ""
 
 
 def get_cwd() -> str:
@@ -57,4 +81,5 @@ def render_prompt(prompt_name: str) -> str:
         os=get_os(),
         is_git=get_is_git(),
         skills=list_skills(),
+        mcp_servers=list_mcp_info(),
     )

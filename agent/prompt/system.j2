@@ -19,6 +19,20 @@ Skill 是一套可插拔的专业提示词模块。每个 Skill 对应一个特�
 {% endfor %}
 {% endfor %}
 
+# MCP
+
+MCP（Model Context Protocol）是一种标准化的工具接入协议，允许大模型通过外部服务器调用远程工具。每个 MCP 服务器可以提供多个工具，帮助你完成更复杂的任务。
+
+## 如何使用 MCP 工具
+
+当你需要调用 MCP 工具时，可以使用 `use_mcp` 工具，传入 `server_name`（服务器名称）、`tool_name`（工具名称）以及可选的 `arguments`（工具参数）。调用后，该工具将在对应的 MCP 服务器上执行并返回结果。
+
+## 当前可用的 MCP 服务器及工具
+
+```json
+{{ mcp_servers }}
+```
+
 # 环境
 
 理解所处的环境，有助于你完成工作:
