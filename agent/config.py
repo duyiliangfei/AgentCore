@@ -14,7 +14,14 @@ class OpenAISettings(BaseSettingsWithEnv):
     base_url: str = ""
     model: str = ""
 
-    model_config = {"env_prefix": "OPENAI_"}
+    model_config = {**BaseSettingsWithEnv.model_config, "env_prefix": "OPENAI_"}
 
+
+class AnySearchSettings(BaseSettingsWithEnv):
+    api_key: str = ""
+    base_url: str = ""
+
+    model_config = {**BaseSettingsWithEnv.model_config, "env_prefix": "ANYSEARCH_"}
 
 openai_settings = OpenAISettings()
+any_search_settings = AnySearchSettings()

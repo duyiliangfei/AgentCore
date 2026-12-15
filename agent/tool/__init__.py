@@ -3,7 +3,7 @@ import json
 from agent.tool.read_file import read_file
 from agent.tool.write_file import write_file
 from agent.tool.bash_command import bash_command
-
+from agent.tool.web import web_search, fetch_url
 class _ToolRegistry:
     _tools: dict[str, Tool] = {}
 
@@ -46,3 +46,5 @@ registry = _ToolRegistry()
 registry.register(read_file)
 registry.register(write_file)
 registry.register(bash_command)
+registry.register(web_search)
+registry.register(fetch_url)
