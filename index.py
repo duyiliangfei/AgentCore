@@ -4,5 +4,5 @@ from agent.printer import ModelPrinterListener
 listener = ModelPrinterListener()
 agent = Agent(model_listener=listener)
 
-agent.invoke("帮我查一查苹果最新发布了哪些产品？")
+agent.invoke("查一下杭州的天气")
 agent.session.print_friendly()

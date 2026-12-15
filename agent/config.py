@@ -23,5 +23,11 @@ class AnySearchSettings(BaseSettingsWithEnv):
 
     model_config = {**BaseSettingsWithEnv.model_config, "env_prefix": "ANYSEARCH_"}
 
+class JuheSettings(BaseSettingsWithEnv):
+    app_key: str = ""
+    base_url: str = ""
+    model_config = {**BaseSettingsWithEnv.model_config, "env_prefix": "JUHE_"}
+
 openai_settings = OpenAISettings()
 any_search_settings = AnySearchSettings()
+juhe_settings = JuheSettings()
