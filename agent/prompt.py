@@ -1,15 +1,21 @@
 import os
 import platform
 import subprocess
+from pathlib import Path
 
+import yaml
 from jinja2 import Environment, FileSystemLoader
+
+SKILL_BASE_DIR = Path(__file__).parent / ".agents" / "skills"
 
 
 def get_cwd() -> str:
     return os.getcwd()
 
+
 def get_os() -> str:
     return platform.system()
+
 
 def get_is_git() -> bool:
     result = subprocess.run(
@@ -21,24 +27,25 @@ def get_is_git() -> bool:
     return result.returncode == 0 and result.stdout.strip() == "true"
 
 
-def get_language() -> str:
-    system = platform.system()
-    if system == "Darwin":
-        result = subprocess.run(
-            ["defaults", "read", "-g", "AppleLocale"],
-            capture_output=True,
-            text=True,
-            timeout=5,
-        )
-        return result.stdout.strip()
-    elif system == "Windows":
-        import ctypes
+def list_skills() -> list[dict]:
+    if not SKILL_BASE_DIR.exists():
+        return []
 
-        lcid = ctypes.windll.kernel32.GetUserDefaultLCID()  # type: ignore
-        buf = ctypes.create_unicode_buffer(256)
-        ctypes.windll.kernel32.GetLocaleInfoW(lcid, 0x5C, buf, 256)  # type: ignore
-        return buf.value
-    return ""
+    skills = []
+    for skill_dir in SKILL_BASE_DIR.iterdir():
+        if not skill_dir.is_dir():
+            continue
+        skill_file = skill_dir / "SKILL.md"
+        if not skill_file.exists():
+            continue
+
+        content = skill_file.read_text(encoding="utf-8")
+        parts = content.split("---")
+        if len(parts) >= 3:
+            meta = yaml.safe_load(parts[1])
+            skills.append({skill_dir.name: meta})
+
+    return skills
 
 
 def render_prompt(prompt_name: str) -> str:
@@ -46,8 +53,8 @@ def render_prompt(prompt_name: str) -> str:
     env = Environment(loader=FileSystemLoader(template_dir))
     template = env.get_template(f"{prompt_name}.j2")
     return template.render(
-        language=get_language(),
         cwd=get_cwd(),
+        os=get_os(),
         is_git=get_is_git(),
-        os=get_os()
+        skills=list_skills(),
     )
